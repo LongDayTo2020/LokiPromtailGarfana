@@ -16,11 +16,25 @@
 - Docker & Docker Compose
 - Go 1.25+ (若要執行 Go 程式)
 
+## 事前準備
+
+在使用 Docker 收集日誌之前，請先安裝 Loki Docker Driver 插件：
+
+```bash
+docker plugin install grafana/loki-docker-driver:latest --alias loki --grant-all-permissions
+```
+
 ## 快速開始
 
-### 1. 啟動 LPG 基礎設施
+### 1. 建構與啟動服務
 
-使用 Docker Compose 啟動所有必要的服務：
+首先，建構 Go 應用程式鏡像：
+
+```bash
+docker buildx build -t loki-promtail-garfana:test.1 .
+```
+
+接著，使用 Docker Compose 啟動所有必要的服務：
 
 ```bash
 docker-compose up -d
